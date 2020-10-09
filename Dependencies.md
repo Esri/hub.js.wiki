@@ -11,7 +11,7 @@ For each dependency in a consuming package's `peerDependencies`:
 - the version should _always_ end in `.0` (never update `peerDependencies` for patch releases)
 - it's OK if other packages in the monorepo specify a different version of this dependency in their `peerDependencies`  _as long as the ranges are compatible_ (i.e. one package depends on `^2.14.0` and another depends on `^2.17.0`)
 - there should be a corresponding entry in `devDependencies`, which specifies a version that satisfies the range specified in `peerDependencies`. This is the version that is actually installed and used in development.
-- the version specified in `devDependencies` may be different than the version specified in `peerDependencies`
+- as long as the version specified in `devDependencies` satisfies the range specified in `peerDependencies` they don't need to match
 - the version specified in `devDependencies` _should be the same across all packages in the monorepo_ in order to take advantage of [hoisting](https://github.com/lerna/lerna/blob/3.x/doc/hoist.md).
 - the version of a given dependency in _all_ `devDependencies` should be set equal to or greater than the highest version specified in `peerDependencies` of any package w/in the monorepo.
 
