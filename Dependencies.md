@@ -6,9 +6,13 @@ Essentially Hub.js is implemented as a core package `@esri/hub-common` and the o
 
 ### Peer Dependency Guidelines
 
-For each dependency in a consuming package's `peerDependencies`:
+A few general ideas about `peerDepednencies`, they:
+- _must_ be managed manually (i.e. they are **not** updated by `npm install` nor are they managed by lerna)
+- should _never_ be updated for a patch release of a dependency
+
+For each dependency in a monorepo package's `peerDependencies`:
 - the version of the dependency should be the _minimum_ version that satisfies the requirements of the consuming package and it should be specified w/ the _broadest possible range_ (i.e. `^2.15.0`  or  `^4.3.0 || 5.x || 6.x`)
-- the version should _always_ end in `.0` (never update `peerDependencies` for patch releases)
+- the version should _always_ end in `.0` (b/c we never update `peerDependencies` for patch releases)
 - it's OK if other packages in the monorepo specify a different version of this dependency in their `peerDependencies`  _as long as the ranges are compatible_ (i.e. one package depends on `^2.14.0` and another depends on `^2.17.0`)
 - there should be a corresponding entry in `devDependencies`, which specifies a version that satisfies the range specified in `peerDependencies`. This is the version that is actually installed and used in development.
 - as long as the version specified in `devDependencies` satisfies the range specified in `peerDependencies` they don't need to match
