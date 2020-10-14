@@ -8,6 +8,8 @@ Essentially Hub.js is implemented as a core package `@esri/hub-common` and the o
 
 A few general ideas about `peerDepednencies`, they:
 - _must_ be managed manually (i.e. they are **not** updated by `npm install` nor are they managed by lerna)
+- are how your package declares what _feature(s)_ it depends on in another package, and therefore
+- should _always_ point to a minor or major version of a dependency, and
 - should _never_ be updated for a patch release of a dependency
 
 For each dependency in a monorepo package's `peerDependencies`:
