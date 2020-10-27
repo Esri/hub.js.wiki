@@ -6,7 +6,7 @@ Essentially Hub.js is implemented as a core package `@esri/hub-common` and the o
 
 ### Peer Dependency Guidelines
 
-A few general ideas about `peerDepednencies`, they:
+A few general ideas about `peerDependencies`, they:
 - _must_ be managed manually (i.e. they are **not** updated by `npm install` nor are they managed by lerna)
 - are how your package declares what _feature(s)_ it depends on in another package, and therefore
 - should _always_ point to a minor or major version of a dependency, and
